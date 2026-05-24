@@ -1,0 +1,7 @@
+VM_NUMBER=126
+VM_NAME=k3s
+VM_ROOT_SIZE=+32G
+
+qm clone 9000 $VM_NUMBER --name $VM_NAME
+qm resize $VM_NUMBER scsi0 $VM_ROOT_SIZE
+qm start $VM_NUMBER
