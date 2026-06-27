@@ -1,0 +1,9 @@
+[ -f "env.sh" ] && source env.sh
+
+VMID=132
+VOLUME_STORAGE=sda-zfs
+VOLUME_SIZE=10G
+VOLUME_SLOT=${VOLUME_SLOT:-scsi1}
+
+qm set $VMID --$VOLUME_SLOT $VOLUME_STORAGE:$VOLUME_SIZE
+
